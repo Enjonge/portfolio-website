@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enjonge|Portfolio</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configure Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7c3aed',
+                        secondary: '#ec4899',
+                        accent: '#06b6d4',
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                        'heading': ['Space Grotesk', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s ease-in-out infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'fade-in': 'fadeIn 0.5s ease-in forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'slide-in-left': 'slideInLeft 0.5s ease-out forwards',
+                        'slide-in-right': 'slideInRight 0.5s ease-out forwards',
+                        'scale-up': 'scaleUp 0.3s ease-out forwards',
+                        'wiggle': 'wiggle 0.5s ease-in-out',
+                        'typewriter': 'typewriter 2s steps(20) forwards, blink 0.75s step-end infinite',
+                        'gradient-shift': 'gradientShift 3s ease infinite',
+                        'glow-pulse': 'glowPulse 2s ease-in-out infinite',
+                        'float-delay': 'floatDelay 4s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        floatDelay: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '25%': { transform: 'translateY(-10px) rotate(5deg)' },
+                            '75%': { transform: 'translateY(10px) rotate(-5deg)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-20px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(20px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        scaleUp: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        typewriter: {
+                            '0%': { width: '0%' },
+                            '100%': { width: '100%' },
+                        },
+                        blink: {
+                            '0%, 100%': { borderColor: 'transparent' },
+                            '50%': { borderColor: '#7c3aed' },
+                        },
+                        gradientShift: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        glowPulse: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(124, 58, 237, 0.3)' },
+                            '50%': { boxShadow: '0 0 40px rgba(124, 58, 237, 0.6)' },
+                        },
+                        shimmer: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        }
+                    },
+                    backgroundSize: {
+                        '200%': '200%',
+                        '400%': '400%',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom styles that complement Tailwind */
+        .gradient-text {
+            background: linear-gradient(90deg, #381a6b, #ec4899, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+        }
+        
+        .dark .gradient-text {
+            background: linear-gradient(90deg, #a78bfa, #f472b6, #22d3ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #7c3aed, #ec4899, #06b6d4);
+            background-size: 200% 200%;
+        }
+        
+        .dark .gradient-bg {
+            background: linear-gradient(135deg, #5b21b6, #be185d, #0891b2);
+        }
+        
+        .gradient-border {
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, #7c3aed, #ec4899, #06b6d4) border-box;
+        }
+        
+        .dark .gradient-border {
+            background: linear-gradient(#1e293b, #1e293b) padding-box,
+                        linear-gradient(135deg, #7c3aed, #ec4899, #06b6d4) border-box;
+        }
+        
+        .skill-card {
+            transition: all 0.3s ease;
+        }
+        
+        .dark .skill-card {
+            background-color: #2d3748;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark .skill-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .project-card {
+            transition: all 0.3s ease;
+        }
+        
+        .dark .project-card {
+            background-color: #2d3748;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .dark .project-card:hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #7c3aed, #ec4899);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .active-nav::after {
+            width: 100%;
+        }
+        
+        /* Enhanced Background Animation */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.05;
+            animation: float 20s infinite linear;
+        }
+        
+        .dark .bg-shape {
+            opacity: 0.02;
+        }
+        
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #ec4899, #06b6d4);
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 5s;
+            animation-duration: 25s;
+        }
+        
+        .shape-3 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #06b6d4, #7c3aed);
+            top: 60%;
+            left: 80%;
+            animation-delay: 10s;
+            animation-duration: 30s;
+        }
+        
+        .shape-4 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            top: 80%;
+            left: 15%;
+            animation-delay: 15s;
+            animation-duration: 35s;
+        }
+        
+        /* Avatar Styles */
+        .avatar {
+            transition: all 0.3s ease;
+        }
+        
+        .avatar:hover {
+            transform: scale(1.05) rotate(5deg);
+        }
+        
+        /* Form Validation */
+        .error-border {
+            border-color: #ef4444 !important;
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+        
+        .char-counter {
+            font-size: 0.75rem;
+            color: #6b7280;
+            text-align: right;
+            margin-top: 0.25rem;
+        }
+        
+        .dark .char-counter {
+            color: #9ca3af;
+        }
+        
+        .char-counter.warning {
+            color: #f59e0b;
+        }
+        
+        .char-counter.error {
+            color: #ef4444;
+        }
+        
+        /* Custom animations */
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, 20px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, 40px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-20px, 20px) rotate(270deg);
+            }
+        }
+        
+        /* Progress Bar Animation */
+        .progress-bar {
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #160533, #ec4899);
+            width: 0;
+            transition: width 1s ease-out;
+        }
+        
+        /* Typewriter effect */
+        .typewriter-text {
+            overflow: hidden;
+            border-right: 3px solid #7c3aed;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+        }
+        
+        /* Hover effects */
+        .hover-3d {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-3d:hover {
+            transform: translateY(-10px) rotateX(5deg) rotateY(5deg);
+            box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dark .hover-3d:hover {
+            box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Loading animation for skills */
+        .skill-load {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Glowing button effect */
+        .glowing-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glowing-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            transform: rotate(45deg);
+            animation: shimmer 2s infinite;
+        }
+        
+        /* Scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #7c3aed, #ec4899, #06b6d4);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+        
+        /* Particle animation */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: particleFloat 20s infinite linear;
+        }
+        
+        .dark .particle {
+            opacity: 0.2;
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+        
+        /* Dark mode specific styles */
+        .dark body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        
+        .dark .bg-light {
+            background-color: #1e293b;
+        }
+        
+        .dark .bg-white {
+            background-color: #2d3748;
+        }
+        
+        .dark .text-dark {
+            color: #e2e8f0;
+        }
+        
+        .dark .text-gray-600 {
+            color: #9ca3af;
+        }
+        
+        .dark .text-gray-700 {
+            color: #d1d5db;
+        }
+        
+        .dark .text-gray-500 {
+            color: #9ca3af;
+        }
+        
+        .dark .text-gray-400 {
+            color: #9ca3af;
+        }
+        
+        .dark .text-gray-300 {
+            color: #d1d5db;
+        }
+        
+        .dark .border-gray-200 {
+            border-color: #374151;
+        }
+        
+        .dark .border-gray-300 {
+            border-color: #4b5563;
+        }
+        
+        .dark .border-gray-800 {
+            border-color: #374151;
+        }
+        
+        .dark .bg-gray-800 {
+            background-color: #374151;
+        }
+        
+        .dark .bg-gray-100 {
+            background-color: #374151;
+        }
+        
+        .dark .hover\:bg-gray-200:hover {
+            background-color: #4b5563;
+        }
+        
+        .dark .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dark .shadow-xl {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dark .shadow-2xl {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .dark header {
+            background-color: rgba(30, 41, 59, 0.95);
+        }
+        
+        .dark .bg-white\/80 {
+            background-color: rgba(30, 41, 59, 0.8);
+        }
+        
+        .dark .bg-white\/95 {
+            background-color: rgba(30, 41, 59, 0.95);
+        }
+        
+        .dark .bg-primary\/10 {
+            background-color: rgba(124, 58, 237, 0.2);
+        }
+        
+        .dark .bg-secondary\/10 {
+            background-color: rgba(236, 72, 153, 0.2);
+        }
+        
+        .dark .bg-accent\/10 {
+            background-color: rgba(6, 182, 212, 0.2);
+        }
+        
+        .dark .bg-primary\/20 {
+            background-color: rgba(124, 58, 237, 0.3);
+        }
+        
+        .dark .bg-secondary\/20 {
+            background-color: rgba(236, 72, 153, 0.3);
+        }
+        
+        .dark .bg-accent\/20 {
+            background-color: rgba(6, 182, 212, 0.3);
+        }
+        
+        .dark .bg-purple-500\/10 {
+            background-color: rgba(139, 92, 246, 0.2);
+        }
+        
+        .dark .bg-purple-500\/20 {
+            background-color: rgba(139, 92, 246, 0.3);
+        }
+        
+        .dark .bg-blue-500\/10 {
+            background-color: rgba(59, 130, 246, 0.2);
+        }
+        
+        .dark .bg-green-500\/10 {
+            background-color: rgba(34, 197, 94, 0.2);
+        }
+        
+        .dark .bg-yellow-500\/10 {
+            background-color: rgba(234, 179, 8, 0.2);
+        }
+        
+        .dark .bg-gradient-to-r {
+            background-image: linear-gradient(to right, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.2));
+        }
+        
+        .dark .bg-gray-200 {
+            background-color: #374151;
+        }
+    </style>
+</head>
+<body class="bg-light text-dark font-sans overflow-x-hidden transition-colors duration-300">
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress"></div>
+    
+    <!-- Particle Animation -->
+    <div class="particles"></div>
+    
+    <!-- Enhanced Background Animation -->
+    <div class="animated-bg">
+        <div class="bg-shape shape-1"></div>
+        <div class="bg-shape shape-2"></div>
+        <div class="bg-shape shape-3"></div>
+        <div class="bg-shape shape-4"></div>
+    </div>
+
+    <!-- Navigation with Avatar -->
+    <header class="fixed top-0 w-full bg-white/95 dark:bg-dark/95 backdrop-blur-md z-50 shadow-lg transform transition-transform duration-300" id="navbar">
+        <div class="container mx-auto px-6">
+            <nav class="flex justify-between items-center py-5">
+                <div class="flex items-center">
+                    <!-- Avatar in Navigation 
+                    <div class="w-10 h-10 rounded-full overflow-hidden mr-3 border-2 border-primary avatar animate-float-delay">
+                        Use relative path for local image 
+                        <img src=""
+                             alt="Profile" 
+                             class="w-full h-full object-cover">-->
+                    </div>
+                    <a href="#" class="text-2xl font-heading font-bold gradient-text animate-gradient-shift">
+                        Enjonge⚒️
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link active-nav font-medium text-primary hover:text-primary/80 hover:animate-pulse">Home</a>
+                    <a href="#skills" class="nav-link font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:animate-pulse">Skills</a>
+                    <a href="#education" class="nav-link font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:animate-pulse">Education</a>
+                    <a href="#projects" class="nav-link font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:animate-pulse">Projects</a>
+                    <a href="#contact" class="nav-link font-medium text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:animate-pulse">Contact</a>
+                    <button id="themeToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition duration-300 animate-pulse-slow">
+                        <i class="fas fa-moon text-gray-700 dark:text-gray-300"></i>
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button and Theme Toggle -->
+                <div class="flex items-center space-x-4 md:hidden">
+                    <!-- Theme Toggle for Mobile -->
+                    <button id="mobileThemeToggle" class="p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition duration-300 animate-pulse-slow">
+                        <i class="fas fa-moon text-gray-700 dark:text-gray-300"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuButton" class="text-gray-700 dark:text-gray-300 hover:animate-wiggle">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Mobile Menu with Avatar -->
+            <div id="mobileMenu" class="hidden md:hidden mt-4 space-y-4 pb-4 animate-slide-up dark:bg-gray-800/90 backdrop-blur-sm rounded-lg p-4">
+                <div class="flex items-center justify-between pb-4 border-b border-gray-200 dark:border-gray-700">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-3 border-2 border-primary animate-float">
+                            <!-- Use relative path for local image -->
+                            <img src="profile2.jpg"
+                                 alt="Profile" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <p class="font-bold text-primary">Software Engineer</p>
+                            
+                        </div>
+                    </div>
+                </div>
+                <a href="#home" class="block font-medium text-primary hover:pl-2 transition-all duration-300">Home</a>
+                <a href="#skills" class="block font-medium text-gray-700 dark:text-gray-300 hover:text-primary hover:pl-2 transition-all duration-300">Skills</a>
+                <a href="#education" class="block font-medium text-gray-700 dark:text-gray-300 hover:text-primary hover:pl-2 transition-all duration-300">Education</a>
+                <a href="#projects" class="block font-medium text-gray-700 dark:text-gray-300 hover:text-primary hover:pl-2 transition-all duration-300">Projects</a>
+                <a href="#contact" class="block font-medium text-gray-700 dark:text-gray-300 hover:text-primary hover:pl-2 transition-all duration-300">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Enhanced Animations -->
+    <section id="home" class="pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <!-- Animated Title -->
+                    <h1 class="text-4xl md:text-6xl font-heading font-bold mb-6">
+                        <span class="gradient-text animate-gradient-shift">Software Engineer</span>
+                        <br>
+                        <span class="text-dark dark:text-white opacity-0 animate-slide-up" style="animation-delay: 0.3s">Full-Stack Developer</span>
+                    </h1>
+                    
+                    <!-- Typewriter Effect 
+                    <div class="mb-8">
+                        <div class="typewriter-text opacity-0 animate-typewriter" style="animation-delay: 0.6s">
+                           <!----<span class="text-lg text-gray-600 dark:text-gray-400">Building scalable web applications</span>-
+                        </div>
+                    </div>-->
+                    
+                    <!-- Animated Paragraph -->
+                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl opacity-0 animate-fade-in" style="animation-delay: 0.9s">
+                       I specialize in Flask, React, and Python. Expert in testing, deployment, and modern development workflows🔃
+                    </p>
+                    
+                    <!-- Animated Buttons -->
+                    <div class="flex flex-wrap gap-4 opacity-0 animate-slide-up" style="animation-delay: 1.2s">
+                        <a href="#projects" 
+                           class="px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 active:scale-95 glowing-btn animate-glow-pulse">
+                            <i class="fas fa-code mr-2"></i>View Projects
+                        </a>
+                        <a href="#contact" 
+                           class="px-6 py-3 border-2 border-primary text-primary dark:text-primary font-medium rounded-lg hover:bg-primary hover:text-white transition-all duration-300 hover:border-transparent hover:animate-wiggle">
+                            <i class="fas fa-envelope mr-2"></i>Contact Me
+                        </a>
+                    </div>
+                    
+                    <!-- Animated Skills Tags -->
+                    <div class="mt-8 flex flex-wrap gap-2 opacity-0 animate-slide-up" style="animation-delay: 1.5s">
+                        <span class="px-3 py-1 bg-primary/10 text-primary dark:text-primary-300 text-sm rounded-full hover:bg-primary/20 transition-all duration-300 hover:scale-105 hover:animate-bounce-slow">
+                            <i class="fab fa-python mr-1"></i>Python
+                        </span>
+                        <span class="px-3 py-1 bg-secondary/10 text-secondary dark:text-secondary-300 text-sm rounded-full hover:bg-secondary/20 transition-all duration-300 hover:scale-105 hover:animate-bounce-slow">
+                            <i class="fas fa-flask mr-1"></i>Flask
+                        </span>
+                        <span class="px-3 py-1 bg-accent/10 text-accent dark:text-accent-300 text-sm rounded-full hover:bg-accent/20 transition-all duration-300 hover:scale-105 hover:animate-bounce-slow">
+                            <i class="fab fa-react mr-1"></i>React
+                        </span>
+                        <span class="px-3 py-1 bg-purple-500/10 text-purple-500 dark:text-purple-300 text-sm rounded-full hover:bg-purple-500/20 transition-all duration-300 hover:scale-105 hover:animate-bounce-slow">
+                            <i class="fas fa-database mr-1"></i>SQLAlchemy
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 flex justify-center">
+                    <!-- Enhanced Profile Container -->
+                    <div class="relative group hover-3d">
+                        <!-- Floating Profile Container -->
+                        <div class="w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-8 border-white dark:border-gray-800 shadow-2xl animate-float gradient-border">
+                            <!-- Profile Image -->
+                            <div class="relative w-full h-full">
+                                <!-- Use relative path for local image -->
+                                <img src="profile2.jpg"
+                                     alt="Enjonge" 
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <!-- Gradient Overlay on Hover -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Experience Badge -->
+                        <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-secondary rounded-full flex items-center justify-center shadow-xl animate-bounce-slow group-hover:animate-wiggle">
+                            <div class="text-center">
+                                <span class="text-white font-bold text-lg block">3+</span>
+                                <span class="text-white text-xs">Years</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Star Badge -->
+                        <div class="absolute -top-4 -left-4 w-20 h-20 bg-accent rounded-full flex items-center justify-center shadow-xl animate-pulse-slow group-hover:animate-spin-slow">
+                            <i class="fas fa-star text-yellow text-xl"></i>
+                        </div>
+                        
+                        <!-- Code Badge -->
+                        <div class="absolute top-10 -right-6 w-16 h-16 bg-primary rounded-full flex items-center justify-center shadow-xl animate-float-delay opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <i class="fas fa-code text-white text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-12 gradient-text animate-gradient-shift">Technical Skills</h2>
+            
+            <!-- Skills Progress Bars -->
+            <div class="mb-12 opacity-0 animate-fade-in" style="animation-delay: 0.2s">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-gray-700 dark:text-gray-300">Python & Flask🐍</span>
+                            <span class="font-bold text-primary">95%</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                            <div class="progress-bar h-full animate-gradient-shift" data-width="95"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-gray-700 dark:text-gray-300">React & Frontend🐥</span>
+                            <span class="font-bold text-primary">90%</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                            <div class="progress-bar h-full animate-gradient-shift" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-gray-700 dark:text-gray-300">Project Management📽️</span>
+                            <span class="font-bold text-primary">80%</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                            <div class="progress-bar h-full animate-gradient-shift" data-width="80"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-gray-700 dark:text-gray-300">Database Design📍</span>
+                            <span class="font-bold text-primary">88%</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                            <div class="progress-bar h-full animate-gradient-shift" data-width="88"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span class="font-medium text-gray-700 dark:text-gray-300">Testing & QA 🧪</span>
+                            <span class="font-bold text-primary">92%</span>
+                        </div>
+                        <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                            <div class="progress-bar h-full animate-gradient-shift" data-width="92"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Frontend Development -->
+            <div class="mb-12 opacity-0 animate-slide-up" style="animation-delay: 0.4s">
+                <h3 class="text-2xl font-heading font-bold mb-6 text-primary border-b-2 border-primary pb-2">
+                    <i class="fas fa-code mr-2 animate-spin-slow"></i> Frontend Development
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 0.1s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Core Technologies</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-check text-accent mr-2 animate-pulse"></i> HTML5 & Semantic Markup</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-check text-accent mr-2 animate-pulse"></i> CSS3 & Responsive Design</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-check text-accent mr-2 animate-pulse"></i> JavaScript (ES6+)</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-check text-accent mr-2 animate-pulse"></i> DOM Manipulation</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 0.2s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Frameworks & Libraries</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-react text-primary mr-2 animate-spin-slow"></i> React.js with Hooks</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-wind text-accent mr-2 animate-float"></i> Tailwind CSS</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-bootstrap text-purple-500 mr-2 animate-bounce-slow"></i> Bootstrap 5</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-js-square text-yellow-500 mr-2 animate-wiggle"></i> jQuery</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 0.3s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Tools & Build</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-cube text-primary mr-2 animate-float-delay"></i> Webpack & Babel</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-palette text-accent mr-2 animate-pulse-slow"></i> CSS Preprocessors</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-mobile-alt text-secondary mr-2 animate-wiggle"></i> Mobile-First Design</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-tachometer-alt text-green-500 mr-2 animate-pulse"></i> Performance Optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Backend Development -->
+            <div class="mb-12 opacity-0 animate-slide-up" style="animation-delay: 0.6s">
+                <h3 class="text-2xl font-heading font-bold mb-6 text-primary border-b-2 border-primary pb-2">
+                    <i class="fas fa-server mr-2 animate-float"></i> Backend Development
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 0.4s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Python & Flask</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-python text-primary mr-2 animate-spin-slow"></i> Python 3.x</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-flask text-gray-600 dark:text-gray-400 mr-2 animate-float"></i> Flask Framework</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-code text-accent mr-2 animate-pulse"></i> RESTful APIs</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-layer-group text-secondary mr-2 animate-wiggle"></i> Jinja2 Templating</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 0.5s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Database Management</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-database text-primary mr-2 animate-float"></i> SQLAlchemy ORM</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-mysql text-blue-500 mr-2 animate-pulse-slow"></i> MySQL Administration</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-database text-green-500 mr-2 animate-float-delay"></i> PostgreSQL</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-sitemap text-accent mr-2 animate-wiggle"></i> Database Design</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 0.6s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Server & Deployment</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-terminal text-primary mr-2 animate-pulse"></i> Bash Scripting</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-linux text-dark dark:text-gray-300 mr-2 animate-spin-slow"></i> Linux Server Management</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-cloud-upload-alt text-accent mr-2 animate-float"></i> Website Deployment</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-code-branch text-secondary mr-2 animate-pulse-slow"></i> API Development</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Testing & QA -->
+            <div class="mb-12 opacity-0 animate-slide-up" style="animation-delay: 0.8s">
+                <h3 class="text-2xl font-heading font-bold mb-6 text-primary border-b-2 border-primary pb-2">
+                    <i class="fas fa-vial mr-2 animate-pulse-slow"></i> Testing & Quality Assurance
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 0.7s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Unit & Integration Testing</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-check-circle text-green-500 mr-2 animate-bounce-slow"></i> Pytest Framework</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-check-double text-primary mr-2 animate-pulse"></i> unittest (Python)</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-js-square text-yellow-500 mr-2 animate-wiggle"></i> Jest (JavaScript)</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-tasks text-accent mr-2 animate-float"></i> Test-Driven Development</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 0.8s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Automation & E2E Testing</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-cypress text-primary mr-2 animate-spin-slow"></i> Cypress Testing</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-robot text-accent mr-2 animate-float"></i> Selenium WebDriver</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-code-branch text-secondary mr-2 animate-pulse-slow"></i> End-to-End Testing</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-bolt text-yellow-500 mr-2 animate-pulse"></i> Performance Testing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Development Environment & Tools -->
+            <div class="opacity-0 animate-slide-up" style="animation-delay: 1s">
+                <h3 class="text-2xl font-heading font-bold mb-6 text-primary border-b-2 border-primary pb-2">
+                    <i class="fas fa-tools mr-2 animate-wiggle"></i> Development Environment & Tools
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 0.9s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Version Control & CI/CD</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-git-alt text-primary mr-2 animate-spin-slow"></i> Git & GitHub</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-code-branch text-accent mr-2 animate-pulse"></i> Git Workflows</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-sync-alt text-secondary mr-2 animate-float"></i> GitHub Actions</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-rocket text-green-500 mr-2 animate-bounce-slow"></i> CI/CD Pipelines</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 1s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Containerization & Deployment</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-docker text-primary mr-2 animate-float-delay"></i> Docker Containerization</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-cloud text-accent mr-2 animate-float"></i> Heroku Deployment</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-server text-secondary mr-2 animate-pulse-slow"></i> VPS Management</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-shield-alt text-green-500 mr-2 animate-wiggle"></i> Security Best Practices</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="skill-card bg-light dark:bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 skill-load" style="animation-delay: 1.1s">
+                        <h4 class="font-bold text-lg mb-4 text-gray-800 dark:text-gray-200">Project Management</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fab fa-jira text-blue-500 mr-2 animate-pulse"></i> Jira Software</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-columns text-primary mr-2 animate-float"></i> Kanban Methodology</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-users text-accent mr-2 animate-pulse-slow"></i> Agile/Scrum Practices</li>
+                            <li class="flex items-center text-gray-700 dark:text-gray-300"><i class="fas fa-chart-line text-secondary mr-2 animate-wiggle"></i> Project Planning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-16 bg-gradient-to-r from-primary/10 to-secondary/10 dark:from-primary/20 dark:to-secondary/20 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 dark:opacity-5">
+            <div class="absolute top-1/4 left-1/4 text-6xl animate-float">{"{"}</div>
+            <div class="absolute bottom-1/4 right-1/4 text-6xl animate-float-delay">{"}"}</div>
+            <div class="absolute top-2/3 left-1/3 text-4xl animate-spin-slow">{"<"}</div>
+            <div class="absolute bottom-1/3 right-1/3 text-4xl animate-spin-slow">{"/"}</div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-12 gradient-text animate-gradient-shift">Education & Certifications</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Education Card -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden project-card opacity-0 animate-slide-in-left" style="animation-delay: 0.2s">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-primary/10 dark:bg-primary/20 rounded-lg flex items-center justify-center mr-4 animate-pulse-slow">
+                                <i class="fas fa-graduation-cap text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-heading font-bold text-primary">Bachelor of Science</h3>
+                                <p class="text-gray-600 dark:text-gray-400">Business Information Technology</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 mb-4">
+                            Specialized in Business and  Software Engineering, Database Systems, Web Technologies, and Advanced Algorithms.
+                        </p>
+                        <div class="flex items-center text-sm text-gray-500 dark:text-gray-400">
+                            <i class="fas fa-calendar-alt mr-2 animate-pulse"></i>
+                           <!---- <span>2024</span>-->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Certifications Card -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden project-card opacity-0 animate-slide-in-right" style="animation-delay: 0.4s">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-accent/10 dark:bg-accent/20 rounded-lg flex items-center justify-center mr-4 animate-pulse-slow">
+                                <i class="fas fa-certificate text-accent text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-heading font-bold text-primary">Professional Certifications</h3>
+                                <p class="text-gray-600 dark:text-gray-400">Software Engineering</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center animate-fade-in" style="animation-delay: 0.1s">
+                                <i class="fas fa-check text-success mr-2 animate-bounce-slow"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Software Testing</span>
+                            </div>
+                            <div class="flex items-center animate-fade-in" style="animation-delay: 0.2s">
+                                <i class="fas fa-check text-success mr-2 animate-bounce-slow"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Database Administration</span>
+                            </div>
+                            <div class="flex items-center animate-fade-in" style="animation-delay: 0.3s">
+                                <i class="fas fa-check text-success mr-2 animate-bounce-slow"></i>
+                                <span class="text-gray-700 dark:text-gray-300">Business Management</span>
+                            </div>
+                        </div>
+                       <!---- <div class="mt-6">
+                            <a href="https://github.com" target="_blank" class="inline-flex items-center text-primary font-medium hover:text-purple-700 transition duration-300 group">
+                                <i class="fab fa-github mr-2 group-hover:animate-wiggle"></i>
+                                <span class="group-hover:underline">View Certifications on GitHub</span>
+                            </a>
+                        </div>-->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Animated Skills Badge -->
+            <div class="mt-12 text-center opacity-0 animate-scale-up" style="animation-delay: 0.6s">
+                <div class="inline-flex flex-wrap justify-center gap-3">
+                    <span class="px-4 py-2 bg-primary text-white text-sm rounded-full animate-pulse-slow">
+                        <i class="fas fa-laptop-code mr-2"></i>Continuous Learner
+                    </span>
+                    <span class="px-4 py-2 bg-secondary text-white text-sm rounded-full animate-pulse-slow">
+                        <i class="fas fa-book-open mr-2"></i>Tech Enthusiast
+                    </span>
+                    <span class="px-4 py-2 bg-accent text-white text-sm rounded-full animate-pulse-slow">
+                        <i class="fas fa-rocket mr-2"></i>Fast Adapter
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-12 gradient-text animate-gradient-shift">Featured Projects</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-light dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg opacity-0 animate-scale-up" style="animation-delay: 0.1s">
+                    <div class="h-48 gradient-bg flex items-center justify-center animate-gradient-shift">
+                        <i class="fas fa-shopping-cart text-white text-6xl animate-float"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2 text-primary">Bribel Holdings</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">Full-stack Website solution with Flask backend and React frontend.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full hover:animate-wiggle">Flask</span>
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary text-sm rounded-full hover:animate-wiggle">React</span>
+                            <span class="px-3 py-1 bg-accent/10 text-accent text-sm rounded-full hover:animate-wiggle">SQLAlchemy</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="https://bribel-holdings.vercel.app" target="_blank" class="text-primary font-medium hover:text-purple-700 transition duration-300 group">
+                                <i class="fab fa-github mr-2 group-hover:animate-wiggle"></i>
+                                <span class="group-hover:underline">View Project</span>
+                            </a>
+                            <!--<button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-purple-700 transition duration-300 text-sm animate-glow-pulse hover:animate-scale-up">
+                                Live Demo
+                            </button>-->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card bg-light dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg opacity-0 animate-scale-up" style="animation-delay: 0.2s">
+                    <div class="h-48 gradient-bg flex items-center justify-center animate-gradient-shift">
+                        <i class="fas fa-chart-line text-white text-6xl animate-float-delay"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2 text-primary">Software Testing</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">Ecommerce BookStore App unit testing and automation testing using Cypress</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full hover:animate-wiggle">React</span>
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary text-sm rounded-full hover:animate-wiggle">JavaScript</span>
+                            <span class="px-3 py-1 bg-accent/10 text-accent text-sm rounded-full hover:animate-wiggle">Cypress</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="https://software-testing-react-app.vercel.app/" target="_blank" class="text-primary font-medium hover:text-purple-700 transition duration-300 group">
+                                <i class="fab fa-github mr-2 group-hover:animate-wiggle"></i>
+                                <span class="group-hover:underline">View Project</span>
+                            </a>
+                            <!--<button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-purple-700 transition duration-300 text-sm animate-glow-pulse hover:animate-scale-up">
+                                Live Demo
+                            </button>-->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card bg-light dark:bg-gray-800 rounded-xl overflow-hidden shadow-lg opacity-0 animate-scale-up" style="animation-delay: 0.3s">
+                    <div class="h-48 gradient-bg flex items-center justify-center animate-gradient-shift">
+                        <i class="fas fa-tasks text-white text-6xl animate-bounce-slow"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-bold mb-2 text-primary">Project Management Tool</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">Kanban-style project management application with team collaboration.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-primary/10 text-primary text-sm rounded-full hover:animate-wiggle">Flask</span>
+                            <span class="px-3 py-1 bg-secondary/10 text-secondary text-sm rounded-full hover:animate-wiggle">Tailwind CSS</span>
+                            <span class="px-3 py-1 bg-accent/10 text-accent text-sm rounded-full hover:animate-wiggle">Unit Testing</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="" target="_blank" class="text-primary font-medium hover:text-purple-700 transition duration-300 group">
+                                <i class="fab fa-github mr-2 group-hover:animate-wiggle"></i>
+                                <span class="group-hover:underline">Coming up soon🔮</span>
+                            </a>
+                           <!---- <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-purple-700 transition duration-300 text-sm animate-glow-pulse hover:animate-scale-up">
+                                Live Demo
+                            </button>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GitHub Profile Link -->
+            <div class="mt-12 text-center opacity-0 animate-fade-in" style="animation-delay: 0.5s">
+                <a href="https://github.com/Enjonge" target="_blank" class="inline-flex items-center px-8 py-4 bg-dark dark:bg-gray-800 text-white font-medium rounded-lg hover:bg-gray-800 dark:hover:bg-gray-700 transition duration-300 shadow-lg hover:shadow-xl group animate-glow-pulse">
+                    <i class="fab fa-github text-2xl mr-3 group-hover:animate-spin-slow"></i>
+                    <div class="text-left">
+                        <div class="font-bold text-shadow-glow">View All Projects</div>
+                        <div class="text-sm text-gray-300">Visit my GitHub profile</div>
+                    </div>
+                    <i class="fas fa-arrow-right ml-4 group-hover:animate-wiggle group-hover:ml-6 transition-all duration-300"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Section -->
+    <section id="resume-request" class="py-16 bg-gradient-to-r from-primary/10 to-secondary/10 dark:from-primary/20 dark:to-secondary/20 relative overflow-hidden">
+        <div class="absolute inset-0">
+            <div class="absolute top-10 left-10 w-8 h-8 border-2 border-primary/20 rounded-full animate-spin-slow"></div>
+            <div class="absolute bottom-10 right-10 w-12 h-12 border-2 border-secondary/20 rounded-full animate-spin-slow"></div>
+            <div class="absolute top-1/3 right-1/4 w-6 h-6 border-2 border-accent/20 rounded-full animate-spin-slow"></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6 gradient-text animate-gradient-shift">Resume Available Upon Request</h2>
+                <p class="text-gray-700 dark:text-gray-300 mb-8 text-lg opacity-0 animate-fade-in" style="animation-delay: 0.2s">
+                    My detailed resume includes complete work experience, project portfolios, technical specifications, and professional references.
+                </p>
+                <button id="requestResumeBtn" class="px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-lg hover:opacity-90 transition duration-300 shadow-xl text-lg glowing-btn animate-glow-pulse hover:animate-scale-up">
+                    <i class="fas fa-envelope mr-2 animate-bounce-slow"></i> Request Resume
+                </button>
+                <p id="resumeMessage" class="mt-4 text-green-600 hidden animate-pulse">
+                    <i class="fas fa-check-circle mr-2 animate-spin-slow"></i> Request sent! I'll contact you with my resume details.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 gradient-bg relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-10 left-10 text-6xl animate-spin-slow">{"{"}</div>
+            <div class="absolute bottom-10 right-10 text-6xl animate-spin-slow">{"}"}</div>
+            <div class="absolute top-1/2 left-1/4 text-4xl animate-float">[ ]</div>
+            <div class="absolute top-1/3 right-1/4 text-4xl animate-float-delay">( )</div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-center mb-12 text-white animate-text-shadow">Get In Touch</h2>
+            
+            <div class="max-w-2xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden animate-float">
+                <div class="p-8">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="opacity-0 animate-slide-in-left" style="animation-delay: 0.1s">
+                                <label for="name" class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">Full Name *</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-primary transition duration-300 hover:border-primary/50 dark:bg-gray-700 dark:text-white" placeholder="Your Name" maxlength="50">
+                                <div id="nameError" class="error-message"></div>
+                                <div id="nameCounter" class="char-counter"></div>
+                            </div>
+                            <div class="opacity-0 animate-slide-in-right" style="animation-delay: 0.2s">
+                                <label for="email" class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">Email Address *</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-primary transition duration-300 hover:border-primary/50 dark:bg-gray-700 dark:text-white" placeholder="your.email@example.com">
+                                <div id="emailError" class="error-message"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="opacity-0 animate-slide-up" style="animation-delay: 0.3s">
+                            <label for="subject" class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">Subject *</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-primary transition duration-300 hover:border-primary/50 dark:bg-gray-700 dark:text-white" placeholder="Project inquiry or message subject" maxlength="100">
+                            <div id="subjectError" class="error-message"></div>
+                            <div id="subjectCounter" class="char-counter">0/100</div>
+                        </div>
+                        
+                        <div class="opacity-0 animate-slide-up" style="animation-delay: 0.4s">
+                            <label for="message" class="block text-gray-700 dark:text-gray-300 mb-2 font-medium">Message *</label>
+                            <textarea id="message" rows="6" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:border-primary transition duration-300 hover:border-primary/50 dark:bg-gray-700 dark:text-white" placeholder="Your message here..." maxlength="1000"></textarea>
+                            <div id="messageError" class="error-message"></div>
+                            <div id="messageCounter" class="char-counter">0/1000</div>
+                        </div>
+                        
+                        <div class="opacity-0 animate-scale-up" style="animation-delay: 0.5s">
+                            <button type="submit" class="w-full py-4 bg-primary text-white font-bold rounded-lg hover:bg-purple-700 transition duration-300 shadow-lg glowing-btn animate-glow-pulse hover:animate-scale-up">
+                                <i class="fas fa-paper-plane mr-2 animate-float"></i> Send Message
+                            </button>
+                        </div>
+                        
+                        <div id="formSuccess" class="text-center py-4 text-green-600 hidden animate-scale-up">
+                            <i class="fas fa-check-circle text-3xl mb-3 animate-spin-slow"></i>
+                            <p class="font-medium text-lg">Message sent successfully!</p>
+                            <p class="text-gray-600 dark:text-gray-400">I'll get back to you soon.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-dark text-white py-12 relative overflow-hidden">
+        <!-- Animated background shapes for footer -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute top-1/4 left-10 w-20 h-20 bg-primary rounded-full animate-spin-slow"></div>
+            <div class="absolute bottom-1/3 right-20 w-16 h-16 bg-accent rounded-full animate-float"></div>
+            <div class="absolute top-10 right-1/4 w-24 h-24 bg-secondary rounded-full animate-spin-slow"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Brand Section -->
+                <div class="opacity-0 animate-slide-in-left" style="animation-delay: 0.1s">
+                    <h3 class="text-2xl font-heading font-bold mb-4 gradient-text animate-gradient-shift">
+                     Nerd onsite 🤹🏾‍♀️
+                    </h3>
+                    <p class="text-gray-400 mb-6">
+                        Specializing in Python, Flask, React, and modern web development technologies.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://github.com/Enjonge" target="_blank" class="social-icon text-gray-400 hover:text-white text-xl animate-bounce-slow hover:animate-wiggle">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/njonge-eunice-4bbb741b8" target="_blank" class="social-icon text-gray-400 hover:text-white text-xl animate-bounce-slow hover:animate-wiggle">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://x.com" target="_blank" class="social-icon text-gray-400 hover:text-white text-xl animate-bounce-slow hover:animate-wiggle">
+                            <i class="fab fa-x"></i>
+                        </a>
+                        <a href="https://codepen.io" target="_blank" class="social-icon text-gray-400 hover:text-white text-xl animate-bounce-slow hover:animate-wiggle">
+                            <i class="fab fa-codepen"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="opacity-0 animate-slide-up" style="animation-delay: 0.2s">
+                    <h4 class="text-lg font-heading font-bold mb-6 text-primary">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <a href="#home" class="footer-link text-gray-400 hover:text-white flex items-center">
+                                <i class="fas fa-chevron-right text-xs mr-2 text-accent animate-pulse"></i>
+                                Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#skills" class="footer-link text-gray-400 hover:text-white flex items-center">
+                                <i class="fas fa-chevron-right text-xs mr-2 text-accent animate-pulse"></i>
+                                Skills & Expertise
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#education" class="footer-link text-gray-400 hover:text-white flex items-center">
+                                <i class="fas fa-chevron-right text-xs mr-2 text-accent animate-pulse"></i>
+                                Education & Certifications
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#projects" class="footer-link text-gray-400 hover:text-white flex items-center">
+                                <i class="fas fa-chevron-right text-xs mr-2 text-accent animate-pulse"></i>
+                                Projects
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="opacity-0 animate-slide-in-right" style="animation-delay: 0.3s">
+                    <h4 class="text-lg font-heading font-bold mb-6 text-primary">Contact Information</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope text-accent mr-3 mt-1 animate-pulse-slow"></i>
+                            <div>
+                                <p class="font-medium">Email</p>
+                                <a href="mailto:contact@portfolio.dev" class="text-gray-400 hover:text-primary transition duration-300">
+                                    njonge57eunice@gmail.com
+                                </a>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-accent mr-3 mt-1 animate-pulse-slow"></i>
+                            <div>
+                                <p class="font-medium">Location</p>
+                                <p class="text-gray-400">Available for Hybrid Work</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-globe text-accent mr-3 mt-1 animate-pulse-slow"></i>
+                            <div>
+                                <p class="font-medium">Timezone</p>
+                                <p class="text-gray-400">GMT +3 (EAT)</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Divider -->
+            <div class="border-t border-gray-800 mt-8 pt-8 opacity-0 animate-fade-in" style="animation-delay: 0.4s">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-4 md:mb-0">
+                        <p class="text-gray-500 text-sm">
+                          Enjonge⚒️  &copy; <span id="currentYear"></span> | All rights reserved.
+                        </p>
+                    </div>
+                    
+                    <div class="flex items-center space-x-6">
+                        <a href="#" class="text-gray-500 hover:text-primary text-sm transition duration-300 hover:animate-pulse">
+                            Privacy Policy
+                        </a>
+                       
+
+                       <a href="#" class="text-gray-500 hover:text-primary text-sm transition duration-300 hover:animate-pulse">
+                            Terms of Service
+                        </a><button id="backToTop" class="text-gray-500 hover:text-primary transition duration-300 flex items-center hover:animate-bounce-slow">
+                            <i class="fas fa-arrow-up mr-2"></i>
+                            Back to Top
+                        </button>
+                    </div>
+                </div>
+            </div>
+                    
+            <!-- Technologies Badge -->
+            <div class="mt-8 pt-6 border-t border-gray-800 text-center opacity-0 animate-scale-up" style="animation-delay: 0.5s">
+                <div class="inline-flex flex-wrap justify-center gap-3">
+                    <span class="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full animate-pulse-slow hover:animate-wiggle">
+                        <i class="fab fa-python mr-1"></i> Python
+                    </span>
+                    <span class="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full animate-pulse-slow hover:animate-wiggle">
+                        <i class="fas fa-flask mr-1"></i> Flask
+                    </span>
+                    <span class="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full animate-pulse-slow hover:animate-wiggle">
+                        <i class="fab fa-react mr-1"></i> React
+                    </span>
+                    <span class="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full animate-pulse-slow hover:animate-wiggle">
+                        <i class="fas fa-database mr-1"></i> SQLAlchemy
+                    </span>
+                    <span class="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full animate-pulse-slow hover:animate-wiggle">
+                        <i class="fab fa-js mr-1"></i> JavaScript
+                    </span>
+                    <span class="px-3 py-1 bg-gray-800 text-gray-300 text-xs rounded-full animate-pulse-slow hover:animate-wiggle">
+                        <i class="fab fa-git-alt mr-1"></i> Git & GitHub
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize all animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for saved theme preference or default to light
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+                updateThemeIcons('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeIcons('light');
+            }
+
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const element = entry.target;
+                        
+                        // Remove opacity-0 class and add animation classes
+                        if (element.classList.contains('opacity-0')) {
+                            element.classList.remove('opacity-0');
+                            
+                            // Get animation delay from style attribute
+                            const style = element.getAttribute('style');
+                            if (style && style.includes('animation-delay')) {
+                                // Keep the existing animation delay
+                                setTimeout(() => {
+                                    element.style.animationPlayState = 'running';
+                                }, parseFloat(style.match(/animation-delay:\s*([\d.]+)s/)[1]) * 1000);
+                            }
+                        }
+                        
+                        // Animate progress bars
+                        if (element.classList.contains('progress-bar')) {
+                            const width = element.getAttribute('data-width');
+                            setTimeout(() => {
+                                element.style.width = width + '%';
+                            }, 300);
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with animations
+            document.querySelectorAll('.opacity-0, .progress-bar').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Create particles
+            createParticles();
+
+            // Start progress bars animation
+            setTimeout(() => {
+                document.querySelectorAll('.progress-bar').forEach(bar => {
+                    const width = bar.getAttribute('data-width');
+                    bar.style.width = width + '%';
+                });
+            }, 500);
+        });
+
+        // Particle animation
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            const particleCount = 20;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 2px and 6px
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation delay
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                particle.style.animationDuration = `${15 + Math.random() * 10}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Update theme icons
+        function updateThemeIcons(theme) {
+            const icons = document.querySelectorAll('#themeToggle i, #mobileThemeToggle i');
+            icons.forEach(icon => {
+                if (theme === 'dark') {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                } else {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            });
+        }
+
+        // Toggle theme function
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                updateThemeIcons('light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                updateThemeIcons('dark');
+            }
+        }
+
+        // Theme toggle for desktop
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        
+        // Theme toggle for mobile
+        document.getElementById('mobileThemeToggle').addEventListener('click', toggleTheme);
+
+        // Scroll progress indicator
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.querySelector('.scroll-progress');
+            const totalHeight = document.body.scrollHeight - window.innerHeight;
+            const progress = (window.scrollY / totalHeight) * 100;
+            scrollProgress.style.width = `${progress}%`;
+            
+            // Hide/show navbar based on scroll direction
+            const navbar = document.getElementById('navbar');
+            let lastScroll = 0;
+            
+            if (window.scrollY > lastScroll && window.scrollY > 100) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            lastScroll = window.scrollY;
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuButton.classList.toggle('animate-wiggle');
+            
+            // Change icon
+            const icon = mobileMenuButton.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+        
+        // Character Counters
+        function setupCharCounter(inputId, counterId, maxLength) {
+            const input = document.getElementById(inputId);
+            const counter = document.getElementById(counterId);
+            
+            input.addEventListener('input', () => {
+                const length = input.value.length;
+                counter.textContent = `${length}/${maxLength}`;
+                
+                // Update color with animation
+                counter.classList.remove('warning', 'error');
+                if (length > maxLength * 0.8) {
+                    counter.classList.add('warning');
+                    counter.classList.add('animate-pulse');
+                }
+                if (length > maxLength) {
+                    counter.classList.add('error');
+                    counter.classList.add('animate-pulse');
+                }
+                
+                // Add wiggle animation when near limit
+                if (length > maxLength * 0.9) {
+                    input.classList.add('animate-wiggle');
+                    setTimeout(() => input.classList.remove('animate-wiggle'), 500);
+                }
+            });
+        }
+        
+        setupCharCounter('name', 'nameCounter', 50);
+        setupCharCounter('subject', 'subjectCounter', 100);
+        setupCharCounter('message', 'messageCounter', 1000);
+        
+        // Email Validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Form Validation
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isValid = true;
+            
+            // Validate Name (2-50 characters)
+            const name = document.getElementById('name').value.trim();
+            const nameError = document.getElementById('nameError');
+            if (name.length < 2) {
+                nameError.textContent = 'Name must be at least 2 characters';
+                nameError.style.display = 'block';
+                document.getElementById('name').classList.add('error-border', 'animate-wiggle');
+                isValid = false;
+                setTimeout(() => document.getElementById('name').classList.remove('animate-wiggle'), 500);
+            } else if (name.length > 50) {
+                nameError.textContent = 'Name must be less than 50 characters';
+                nameError.style.display = 'block';
+                document.getElementById('name').classList.add('error-border', 'animate-wiggle');
+                isValid = false;
+                setTimeout(() => document.getElementById('name').classList.remove('animate-wiggle'), 500);
+            } else {
+                nameError.style.display = 'none';
+                document.getElementById('name').classList.remove('error-border');
+            }
+            
+            // Validate Email
+            const email = document.getElementById('email').value.trim();
+            const emailError = document.getElementById('emailError');
+            if (!validateEmail(email)) {
+                emailError.textContent = 'Please enter a valid email address';
+                emailError.style.display = 'block';
+                document.getElementById('email').classList.add('error-border', 'animate-wiggle');
+                isValid = false;
+                setTimeout(() => document.getElementById('email').classList.remove('animate-wiggle'), 500);
+            } else {
+                emailError.style.display = 'none';
+                document.getElementById('email').classList.remove('error-border');
+            }
+            
+            // Validate Subject (5-100 characters)
+            const subject = document.getElementById('subject').value.trim();
+            const subjectError = document.getElementById('subjectError');
+            if (subject.length < 5) {
+                subjectError.textContent = 'Subject must be at least 5 characters';
+                subjectError.style.display = 'block';
+                document.getElementById('subject').classList.add('error-border', 'animate-wiggle');
+                isValid = false;
+                setTimeout(() => document.getElementById('subject').classList.remove('animate-wiggle'), 500);
+            } else if (subject.length > 100) {
+                subjectError.textContent = 'Subject must be less than 100 characters';
+                subjectError.style.display = 'block';
+                document.getElementById('subject').classList.add('error-border', 'animate-wiggle');
+                isValid = false;
+                setTimeout(() => document.getElementById('subject').classList.remove('animate-wiggle'), 500);
+            } else {
+                subjectError.style.display = 'none';
+                document.getElementById('subject').classList.remove('error-border');
+            }
+            
+            // Validate Message (10-1000 characters)
+            const message = document.getElementById('message').value.trim();
+            const messageError = document.getElementById('messageError');
+            if (message.length < 10) {
+                messageError.textContent = 'Message must be at least 10 characters';
+                messageError.style.display = 'block';
+                document.getElementById('message').classList.add('error-border', 'animate-wiggle');
+                isValid = false;
+                setTimeout(() => document.getElementById('message').classList.remove('animate-wiggle'), 500);
+            } else if (message.length > 1000) {
+                messageError.textContent = 'Message must be less than 1000 characters';
+                messageError.style.display = 'block';
+                document.getElementById('message').classList.add('error-border', 'animate-wiggle');
+                isValid = false;
+                setTimeout(() => document.getElementById('message').classList.remove('animate-wiggle'), 500);
+            } else {
+                messageError.style.display = 'none';
+                document.getElementById('message').classList.remove('error-border');
+            }
+            
+            if (isValid) {
+                // Show success message with animation
+                const formSuccess = document.getElementById('formSuccess');
+                formSuccess.classList.remove('hidden');
+                formSuccess.classList.add('animate-scale-up');
+                
+                // Add confetti effect
+                createConfetti();
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Reset counters
+                document.querySelectorAll('.char-counter').forEach(counter => {
+                    counter.textContent = '0/...';
+                    counter.classList.remove('warning', 'error', 'animate-pulse');
+                });
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    formSuccess.classList.add('hidden');
+                    formSuccess.classList.remove('animate-scale-up');
+                }, 5000);
+            }
+        });
+        
+        // Resume Request
+        document.getElementById('requestResumeBtn').addEventListener('click', () => {
+            const resumeMessage = document.getElementById('resumeMessage');
+            resumeMessage.classList.remove('hidden');
+            resumeMessage.classList.add('animate-scale-up');
+            
+            // Add celebration animation
+            createConfetti();
+            
+            // Scroll to contact form and pre-fill
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('subject').value = 'Resume Request';
+            document.getElementById('message').value = 'Dear Developer,\n\nI would like to request a copy of your resume for review. Please send it to me at your earliest convenience.\n\nBest regards,\n[Your Name]';
+            
+            // Update counters
+            document.querySelectorAll('input, textarea').forEach(input => {
+                if (input.id) {
+                    const event = new Event('input');
+                    input.dispatchEvent(event);
+                }
+            });
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                resumeMessage.classList.add('hidden');
+                resumeMessage.classList.remove('animate-scale-up');
+            }, 5000);
+        });
+        
+        // Confetti effect
+        function createConfetti() {
+            const confettiCount = 50;
+            const confettiContainer = document.createElement('div');
+            confettiContainer.style.position = 'fixed';
+            confettiContainer.style.top = '0';
+            confettiContainer.style.left = '0';
+            confettiContainer.style.width = '100%';
+            confettiContainer.style.height = '100%';
+            confettiContainer.style.pointerEvents = 'none';
+            confettiContainer.style.zIndex = '9999';
+            document.body.appendChild(confettiContainer);
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                confetti.style.borderRadius = '50%';
+                confetti.style.left = `${Math.random() * 100}%`;
+                confetti.style.top = '-20px';
+                
+                confettiContainer.appendChild(confetti);
+                
+                // Animate confetti
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => {
+                    confetti.remove();
+                };
+            }
+            
+            // Remove container after animation
+            setTimeout(() => {
+                confettiContainer.remove();
+            }, 3000);
+        }
+        
+        // Set current year in footer
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Show/hide back to top button based on scroll
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.remove('opacity-0');
+                backToTopBtn.classList.add('opacity-100');
+            } else {
+                backToTopBtn.classList.remove('opacity-100');
+                backToTopBtn.classList.add('opacity-0');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu
+                    mobileMenu.classList.add('hidden');
+                    
+                    // Update mobile menu icon
+                    const icon = mobileMenuButton.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+        
+        // Add hover effects to all interactive elements
+        document.querySelectorAll('button, a, .skill-card, .project-card').forEach(element => {
+            element.addEventListener('mouseenter', () => {
+                element.classList.add('hover:scale-105', 'transition-transform', 'duration-300');
+            });
+            
+            element.addEventListener('mouseleave', () => {
+                element.classList.remove('hover:scale-105');
+            });
+        });
+        
+        // Initialize on page load
+        setTimeout(() => {
+            // Animate hero section elements
+            document.querySelectorAll('[style*="animation-delay"]').forEach(el => {
+                const style = el.getAttribute('style');
+                if (style && style.includes('animation-delay')) {
+                    const delay = parseFloat(style.match(/animation-delay:\s*([\d.]+)s/)[1]);
+                    setTimeout(() => {
+                        el.style.animationPlayState = 'running';
+                    }, delay * 1000);
+                }
+            });
+            
+            // Initialize counters
+            document.querySelectorAll('input, textarea').forEach(input => {
+                if (input.id) {
+                    const event = new Event('input');
+                    input.dispatchEvent(event);
+                }
+            });
+            
+            // Add welcome animation
+            const welcomeMsg = document.createElement('div');
+            welcomeMsg.innerHTML = `
+                <div class="fixed inset-0 flex items-center justify-center bg-black/50 z-[9998] animate-fade-in">
+                    <div class="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl animate-scale-up max-w-md">
+                        <h3 class="text-2xl font-bold text-primary mb-4">Hi! 👋</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-6">Welcome to Enjonge portfolio to see my skills and projects in action!🎆</p>
+                        <button id="closeWelcome" class="w-full py-3 bg-primary text-white rounded-lg hover:bg-purple-700 transition duration-300">
+                            Let's Explore
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(welcomeMsg);
+            
+            document.getElementById('closeWelcome').addEventListener('click', () => {
+                welcomeMsg.remove();
+            });
+            
+            // Auto-close welcome message after 5 seconds
+            setTimeout(() => {
+                if (document.body.contains(welcomeMsg)) {
+                    welcomeMsg.remove();
+                }
+            }, 5000);
+        }, 100);
+        // Add this to your JavaScript section
+// Cookie Management
+class CookieManager {
+    constructor() {
+        this.cookieConsent = document.getElementById('cookieConsent');
+        this.cookieAccept = document.getElementById('cookieAccept');
+        this.cookieReject = document.getElementById('cookieReject');
+        this.cookieSettings = document.getElementById('cookieSettings');
+        
+        this.init();
+    }
+    
+    init() {
+        // Check if consent already given
+        if (!this.getCookie('cookie_consent')) {
+            this.showConsentBanner();
+        }
+        
+        // Set up event listeners
+        if (this.cookieAccept) {
+            this.cookieAccept.addEventListener('click', () => this.acceptAllCookies());
+        }
+        
+        if (this.cookieReject) {
+            this.cookieReject.addEventListener('click', () => this.rejectNonEssential());
+        }
+        
+        if (this.cookieSettings) {
+            this.cookieSettings.addEventListener('click', () => this.showConsentBanner());
+        }
+        
+        // Set policy date
+        this.setPolicyDate();
+    }
+    
+    showConsentBanner() {
+        if (this.cookieConsent) {
+            setTimeout(() => {
+                this.cookieConsent.classList.remove('translate-y-full');
+            }, 1000);
+        }
+    }
+    
+    hideConsentBanner() {
+        if (this.cookieConsent) {
+            this.cookieConsent.classList.add('translate-y-full');
+        }
+    }
+    
+    acceptAllCookies() {
+        this.setCookie('cookie_consent', 'all', 365);
+        this.setCookie('analytics_consent', 'true', 365);
+        this.hideConsentBanner();
+        this.loadAnalytics();
+    }
+    
+    rejectNonEssential() {
+        this.setCookie('cookie_consent', 'essential', 365);
+        this.setCookie('analytics_consent', 'false', 365);
+        this.hideConsentBanner();
+    }
+    
+    setCookie(name, value, days) {
+        const date = new Date();
+        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        const expires = "expires=" + date.toUTCString();
+        document.cookie = name + "=" + value + ";" + expires + ";path=/;SameSite=Lax";
+    }
+    
+    getCookie(name) {
+        const cookies = document.cookie.split(';');
+        for (let cookie of cookies) {
+            const [cookieName, cookieValue] = cookie.trim().split('=');
+            if (cookieName === name) {
+                return cookieValue;
+            }
+        }
+        return null;
+    }
+    
+    loadAnalytics() {
+        // Only load analytics if consent given
+        if (this.getCookie('analytics_consent') === 'true') {
+            // Add Google Analytics or other analytics here
+            console.log('Analytics loaded');
+        }
+    }
+    
+    setPolicyDate() {
+        const dateElement = document.getElementById('policyDate');
+        if (dateElement) {
+            const today = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            dateElement.textContent = today.toLocaleDateString('en-US', options);
+        }
+    }
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    const cookieManager = new CookieManager();
+    
+    // Update footer year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+});
+    </script>
+    <!-- Add this at the bottom of your body -->
+<div id="cookieConsent" class="fixed bottom-0 left-0 right-0 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 shadow-lg z-50 transform transition-transform duration-300 translate-y-full">
+    <div class="container mx-auto px-4 py-4">
+        <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+            <div class="flex-1">
+                <p class="text-gray-700 dark:text-gray-300 text-sm">
+                    This website uses cookies to enhance user experience. By continuing to use this site, you consent to our use of cookies as described in our 
+                    <a href="#cookie-policy" class="text-primary hover:underline">Cookie Policy</a>.
+                </p>
+            </div>
+            <div class="flex space-x-4">
+                <button id="cookieReject" class="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition duration-300 text-sm">
+                    Reject Non-Essential
+                </button>
+                <button id="cookieAccept" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-purple-700 transition duration-300 text-sm">
+                    Accept All
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
